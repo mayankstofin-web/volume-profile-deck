@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volume Profile in Trading — YouTube Animated Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./vendor/reveal/reset.css" />
+  <link rel="stylesheet" href="./vendor/reveal/reveal.css" />
+  <link rel="stylesheet" href="./deck.css" />
+</head>
+<body>
+  <div class="rec-hud">
+    <span><kbd>→</kbd> / <kbd>Space</kbd> Animate &amp; Next</span>
+    <span>· <kbd>S</kbd> Speaker Notes</span>
+    <span>· <kbd>R</kbd> Clean Record Mode</span>
+    <a href="../">← Interactive Web Guide</a>
+  </div>
+
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- SLIDE 01: HOOK / COVER -->
+      <section class="cover-slide" data-slide="1">
+        <div class="cover-left">
+          <div class="cover-eyebrow">YouTube Masterclass &nbsp;·&nbsp; Market Structure</div>
+          <div class="cover-rule"></div>
+          <h1>Volume Profile <em>in Trading</em></h1>
+          <p class="cover-lead">Stop guessing support &amp; resistance lines. Learn how institutional volume exposes real fair value, liquidity vacuums, and high-probability entries.</p>
+          <div class="cover-meta">
+            <div><small>PART 01</small><span>Anatomy &amp; Nodes</span></div>
+            <div><small>PART 02</small><span>4 Profile Shapes</span></div>
+            <div><small>PART 03</small><span>2 Live Playbooks</span></div>
+          </div>
+        </div>
+        <div class="cover-right">
+          <div class="cover-fig"><span>FIG. 01 — PRICE-VOLUME DISTRIBUTION</span><span>16:9 · 1080P</span></div>
+          <svg id="vidCoverSvg" viewBox="0 0 680 740" style="width:100%;height:auto"></svg>
+          <div class="cover-fig" style="border-bottom:none;border-top:1.5px solid var(--rule);padding-top:14px">
+            <span>70% VALUE AREA CONCENTRATION</span><span>INSTITUTIONAL EDITION</span>
+          </div>
+        </div>
+        <aside class="notes">
+          HOOK: Most retail traders stare at candlesticks and bottom volume bars, wondering why price keeps reversing at invisible levels. Today, we're breaking down Volume Profile — the exact institutional map showing where big money actually transacts.
+        </aside>
+      </section>
+
+      <!-- SLIDE 02: TIME vs PRICE -->
+      <section data-slide="2">
+        <div class="s-head">
+          <div class="s-meta"><span>01 / Foundations &nbsp;·&nbsp; Why Volume Profile Wins</span><span class="folio">02 / 12</span></div>
+          <h2 class="s-title">Time vs. Price: A Different Axis of Truth</h2>
+          <p class="s-sub">Standard volume bars only tell you <em>when</em> activity happened. Volume Profile reveals <em>where</em> real capital fought.</p>
+        </div>
+        <div class="s-body">
+          <div class="grid-35-65">
+            <div class="pull-box fragment">
+              <div>
+                <span class="tag tag-terra">The Core Rule</span>
+                <div class="big-stat">70%</div>
+                <p style="font-size:23px;margin:0">of a session's total volume clusters inside one standard deviation — the <strong>Value Area</strong>.</p>
+              </div>
+              <p class="quote-txt">“Price is just an auction advertisement. Volume confirms whether the market accepted or rejected that price.”</p>
+            </div>
+            <table class="ft-table">
+              <thead><tr><th>Dimension</th><th>Time-Based Volume</th><th>Volume Profile</th></tr></thead>
+              <tbody>
+                <tr class="fragment"><td class="dim">Primary Axis</td><td class="muted">Horizontal (Time)</td><td class="good">Vertical (Exact Price)</td></tr>
+                <tr class="fragment"><td class="dim">Fair Value</td><td class="muted">Invisible on chart</td><td class="good">POC + VAH / VAL</td></tr>
+                <tr class="fragment"><td class="dim">Rejection</td><td class="muted">Wick guesswork</td><td class="good">Objective LVN Air Pockets</td></tr>
+                <tr class="fragment"><td class="dim">Stop Loss</td><td class="muted">Arbitrary %</td><td class="good">Behind LVN Edge</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="s-foot"><span>Volume Profile Masterclass</span><span>Foundations</span></div>
+        <aside class="notes">
+          Explain the difference between time-based volume at the bottom of TradingView vs. horizontal Volume Profile on the price axis. Emphasize the 70% Value Area concept.
+        </aside>
+      </section>
+
+      <!-- SLIDE 03: ANATOMY (STEP-BY-STEP ANIMATED BUILD) -->
+      <section data-slide="3">
+        <div class="s-head">
+          <div class="s-meta"><span>01 / Core Anatomy &nbsp;·&nbsp; Live Build</span><span class="folio">03 / 12</span></div>
+          <h2 class="s-title">Five Landmarks on Every Volume Profile</h2>
+          <p class="s-sub">Step through each structural component as it builds on top of raw price action.</p>
+        </div>
+        <div class="s-body">
+          <div class="grid-60-40">
+            <div class="panel">
+              <svg id="vidAnatomySvg" viewBox="0 0 940 640" style="width:100%;height:auto"></svg>
+            </div>
+            <div>
+              <div class="glossary-row fragment" data-anat="bars">
+                <span class="g-num" style="color:var(--ink)">00</span>
+                <div><h3>Horizontal Histogram</h3><p>Total volume traded at every price tick, plotted horizontally alongside candles.</p></div>
+              </div>
+              <div class="glossary-row fragment" data-anat="poc">
+                <span class="g-num" style="color:var(--terra)">01</span>
+                <div><h3>Point of Control (POC)</h3><p>Single price with peak volume — the market's strongest magnet and equilibrium.</p></div>
+              </div>
+              <div class="glossary-row fragment" data-anat="va">
+                <span class="g-num" style="color:var(--bull)">02</span>
+                <div><h3>Value Area (VAH &amp; VAL)</h3><p>Band holding ~70% of total volume where buyers and sellers agree on value.</p></div>
+              </div>
+              <div class="glossary-row fragment" data-anat="nodes">
+                <span class="g-num" style="color:var(--bear)">03</span>
+                <div><h3>HVN &amp; LVN Nodes</h3><p>HVNs slow price down (acceptance); LVNs act like air pockets (fast rejection).</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span>Volume Profile Masterclass</span><span>Press → to animate each landmark</span></div>
+        <aside class="notes">
+          Press Right Arrow 4 times while narrating: (1) Histogram bars grow in, (2) POC line lights up, (3) 70% Value Area band illuminates, (4) HVN & LVN badges appear.
+        </aside>
+      </section>
+
+      <!-- SLIDE 04: HVN vs LVN -->
+      <section data-slide="4">
+        <div class="s-head">
+          <div class="s-meta"><span>01 / Liquidity Physics</span><span class="folio">04 / 12</span></div>
+          <h2 class="s-title">Acceptance vs. Rejection: HVN &amp; LVN</h2>
+          <p class="s-sub">Price moves slowly inside thick liquidity — and rockets through thin liquidity vacuums.</p>
+        </div>
+        <div class="s-body" style="gap:24px">
+          <div class="grid-2 fragment">
+            <div class="band-box sage">
+              <div><span class="tag tag-bull">High Volume Node · Acceptance</span></div>
+              <h3 style="color:var(--pine)">Where Markets Rest &amp; Rotate</h3>
+              <p>Two-sided institutional orders stack here. Breakouts stall and price chops back and forth around the peak.</p>
+              <div class="band-use" style="color:var(--bull)">USE FOR → Take-profit targets &amp; range fades</div>
+            </div>
+            <div class="panel"><svg id="vidHvnSvg" viewBox="0 0 820 310" style="width:100%;height:auto"></svg></div>
+          </div>
+          <div class="grid-2 fragment">
+            <div class="panel"><svg id="vidLvnSvg" viewBox="0 0 820 310" style="width:100%;height:auto"></svg></div>
+            <div class="band-box clay">
+              <div><span class="tag tag-bear">Low Volume Node · Rejection</span></div>
+              <h3 style="color:var(--bear)">Where Markets Accelerate Fast</h3>
+              <p>Very few orders rested here. Once price commits across an LVN, it travels swiftly to the next HVN shelf.</p>
+              <div class="band-use" style="color:var(--bear)">USE FOR → Breakout retests &amp; stop-loss edges</div>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span>Rule: Enter at LVNs · Exit at HVNs</span><span>Liquidity Physics</span></div>
+        <aside class="notes">
+          Contrast the two charts: HVN = chop & magnet (bad for tight stops, great for take-profit). LVN = thin air pocket (great for entry retests and tight stop placement).
+        </aside>
+      </section>
+
+      <!-- SLIDE 05: AUCTION CYCLE (DEEP PINE) -->
+      <section class="pine-slide" data-slide="5">
+        <div class="s-head">
+          <div class="s-meta"><span>02 / Auction Market Theory</span><span class="folio">05 / 12</span></div>
+          <h2 class="s-title">The Five-Stage Auction Market Cycle</h2>
+          <p class="s-sub">Every liquid market rotates endlessly between balanced fair value and rapid directional discovery.</p>
+        </div>
+        <div class="s-body">
+          <div class="chev-grid">
+            <div class="chev-card fragment" style="background:#1f4d40"><small>STAGE 01</small><h3>Initial Balance</h3><p>Range builds fair value; D-shape emerges.</p></div>
+            <div class="chev-card fragment" style="background:#2e6b5a"><small>STAGE 02</small><h3>LVN Breakout</h3><p>Aggressive flow pushes past value edge.</p></div>
+            <div class="chev-card fragment" style="background:#c95628"><small>STAGE 03</small><h3>Price Discovery</h3><p>Fast vertical move across thin liquidity.</p></div>
+            <div class="chev-card fragment" style="background:#c98a1f"><small>STAGE 04</small><h3>New Value / POC</h3><p>Fresh acceptance node establishes balance.</p></div>
+            <div class="chev-card fragment" style="background:#8e3a32"><small>STAGE 05</small><h3>Re-balance</h3><p>Failed extension snaps back to prior POC.</p></div>
+          </div>
+          <div class="rules-pine fragment">
+            <div><h4>The 80% Rule</h4><p>Two 30m closes back inside prior Value Area trigger an ~80% tendency to traverse to the opposite edge.</p></div>
+            <div style="border-left:1.5px solid var(--rule-dk);padding-left:32px"><h4>Unfinished Auctions</h4><p>Flat, heavy-volume highs or lows without tapering tails act as future price magnets.</p></div>
+            <div style="border-left:1.5px solid var(--rule-dk);padding-left:32px"><h4>Value Migration</h4><p>Genuine trends shift Developing POC alongside price; stationary POCs warn of traps.</p></div>
+          </div>
+        </div>
+        <div class="s-foot"><span>Volume Profile Masterclass</span><span>Auction Market Theory</span></div>
+        <aside class="notes">
+          Walk through the 5 stages one click at a time. Explain that Stage 1 is balance, Stage 2–3 is imbalance/discovery, Stage 4 is new acceptance, and Stage 5 is failed auction snap-back.
+        </aside>
+      </section>
+
+      <!-- SLIDE 06: 4 PROFILE SHAPES -->
+      <section data-slide="6">
+        <div class="s-head">
+          <div class="s-meta"><span>02 / Distribution Silhouettes</span><span class="folio">06 / 12</span></div>
+          <h2 class="s-title">The Four Classic Profile Shapes</h2>
+          <p class="s-sub">Volume distribution shapes reveal instantly who is trapped — and where price resolves next.</p>
+        </div>
+        <div class="s-body">
+          <div class="quad-grid">
+            <div class="quad-cell fragment">
+              <svg id="vidShapeD" viewBox="0 0 250 220" style="width:100%;height:auto"></svg>
+              <div><span class="tag tag-soft-steel">Neutral · Range</span><h3>D-Shape</h3><p>Symmetrical bell curve. Buyers and sellers agree on fair value.</p><div class="quad-cue">BIAS → Fade extremes back to POC</div></div>
+            </div>
+            <div class="quad-cell fragment">
+              <svg id="vidShapeP" viewBox="0 0 250 220" style="width:100%;height:auto"></svg>
+              <div><span class="tag tag-soft-bull">Bullish · Short Cover</span><h3>P-Shape</h3><p>Thin lower stem, dense upper node. Shorts covered and price held high.</p><div class="quad-cue">BIAS → Long pullbacks above stem</div></div>
+            </div>
+            <div class="quad-cell fragment">
+              <svg id="vidShapeBL" viewBox="0 0 250 220" style="width:100%;height:auto"></svg>
+              <div><span class="tag tag-soft-bear">Bearish · Liquidation</span><h3>b-Shape</h3><p>Dense lower cluster after sell-off. Late longs trapped overhead.</p><div class="quad-cue">BIAS → Short weak stem retests</div></div>
+            </div>
+            <div class="quad-cell fragment">
+              <svg id="vidShapeBD" viewBox="0 0 250 220" style="width:100%;height:auto"></svg>
+              <div><span class="tag tag-soft-gold">Transition · Split</span><h3>B-Shape</h3><p>Two value nodes split by an LVN waist. Market pausing between regimes.</p><div class="quad-cue">BIAS → Trade breakout from either node</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot"><span>Tip: Wait at least 90–120 mins before labeling a shape</span><span>Distributions</span></div>
+        <aside class="notes">
+          Introduce each of the 4 shapes (D, P, b, B) one by one. Remind viewers not to label a P or b shape too early in the morning before volume develops.
+        </aside>
+      </section>
+
+      <!-- SLIDE 07: TOOLS MATRIX -->
+      <section data-slide="7">
+        <div class="s-head">
+          <div class="s-meta"><span>03 / Toolkit &amp; Timeframes</span><span class="folio">07 / 12</span></div>
+          <h2 class="s-title">Choosing the Right Volume Profile Tool</h2>
+          <p class="s-sub">Don't rely on just one setting — stack macro context with session levels and fixed swing anchors.</p>
+        </div>
+        <div class="s-body" style="gap:34px">
+          <table class="ft-table">
+            <thead><tr><th>Profile Tool</th><th>Anchor Window</th><th>Primary Purpose</th><th>Key Signal</th></tr></thead>
+            <tbody>
+              <tr class="fragment"><td class="dim" style="font-family:var(--serif);font-size:27px;color:var(--pine)">Fixed Range (FRVP)</td><td>Manual swing high/low or base</td><td>Isolate impulse legs &amp; pullbacks</td><td class="good">LVN retest shelf &amp; swing POC</td></tr>
+              <tr class="fragment"><td class="dim" style="font-family:var(--serif);font-size:27px;color:var(--pine)">Session Profile (SVP)</td><td>Daily open to close (RTH/ETH)</td><td>Intraday bias &amp; mean reversion</td><td class="good">Prior VAH/VAL &amp; 80% rule</td></tr>
+              <tr class="fragment"><td class="dim" style="font-family:var(--serif);font-size:27px;color:var(--pine)">Visible Range (VRVP)</td><td>Dynamic across screen candles</td><td>Multi-week macro roadmap</td><td class="good">Major composite HVNs</td></tr>
+            </tbody>
+          </table>
+          <div class="grid-3 fragment">
+            <div class="step-card bull"><small>01 · TOP-DOWN STACK</small><p>VRVP for macro zones → SVP for daily bias → FRVP for exact entry.</p></div>
+            <div class="step-card"><small>02 · ISOLATE RTH</small><p>Use Regular Trading Hours on equity indices for cleanest POCs.</p></div>
+            <div class="step-card bull"><small>03 · LOCK ANCHORS</small><p>Keep fixed anchors consistent so your trade journal stays objective.</p></div>
+          </div>
+        </div>
+        <div class="s-foot"><span>Volume Profile Masterclass</span><span>Toolkit</span></div>
+        <aside class="notes">
+          Show viewers how FRVP, SVP, and VRVP fit together in a clean 3-step top-down workflow on TradingView.
+        </aside>
+      </section>
+
+      <!-- SLIDE 08: NAKED POCs & dPOC -->
+      <section data-slide="8">
+        <div class="s-head">
+          <div class="s-meta"><span>03 / Magnetic Levels</span><span class="folio">08 / 12</span></div>
+          <h2 class="s-title">Naked POCs &amp; Developing POC Migration</h2>
+          <p class="s-sub">Untested prior Points of Control pull price back like magnets; Developing POC confirms live trend conviction.</p>
+        </div>
+        <div class="s-body" style="gap:28px">
+          <div class="panel">
+            <svg id="vidNpocSvg" viewBox="0 0 1680 420" style="width:100%;height:auto"></svg>
+          </div>
+          <div class="grid-3 fragment">
+            <div><span class="tag tag-terra">Magnet Level</span><h3 style="font-family:var(--serif);font-size:28px;margin:10px 0 6px">Naked POC (nPOC)</h3><p style="font-size:19px;color:var(--graph);margin:0">Prior session POC never revisited. Unfilled business pulls price back for a clean first-touch reaction.</p></div>
+            <div style="border-left:1.5px solid var(--rule);padding-left:28px"><span class="tag tag-soft-gold">Live Gauge</span><h3 style="font-family:var(--serif);font-size:28px;margin:10px 0 6px">Developing POC (dPOC)</h3><p style="font-size:19px;color:var(--graph);margin:0">Tracks peak volume live. A rising dPOC staircase proves buyers genuinely accept higher prices.</p></div>
+            <div style="border-left:1.5px solid var(--rule);padding-left:28px"><span class="tag tag-bull">Shelf Life</span><h3 style="font-family:var(--serif);font-size:28px;margin:10px 0 6px">Freshness Rule</h3><p style="font-size:19px;color:var(--graph);margin:0">Once price crosses an nPOC, it is mitigated. Focus on fresh nPOCs from the last 3–5 sessions.</p></div>
+          </div>
+        </div>
+        <div class="s-foot"><span>Orange dashed: S1 nPOC · Gold staircase: dPOC</span><span>Magnetic Levels</span></div>
+        <aside class="notes">
+          Point out the gold staircase of Developing POC stepping higher in Session 2, and how Session 3 drops right into Session 1's untested Naked POC and bounces cleanly!
+        </aside>
+      </section>
+
+      <!-- SLIDE 09: PLAYBOOK 1 -->
+      <section data-slide="9">
+        <div class="s-head">
+          <div class="s-meta"><span>04 / Trading Playbook 01</span><span class="folio">09 / 12</span></div>
+          <h2 class="s-title">Strategy 1: Value Area Mean Reversion</h2>
+          <p class="s-sub">Fade failed breakouts outside yesterday's Value Area back across to POC and the opposite edge.</p>
+        </div>
+        <div class="s-body" style="gap:24px">
+          <div class="grid-35-65">
+            <div class="ticket sand">
+              <div><span class="tag tag-terra">80% Rule</span><div class="big">80%</div><p style="font-size:20px;margin:0;color:var(--graph)">Historical tendency to traverse across Value Area after 2 closes back inside.</p></div>
+              <div>
+                <div class="ticket-row"><small>Stop Loss</small><strong>Above failed breakout high</strong></div>
+                <div class="ticket-row"><small>Targets</small><strong>TP1: POC → TP2: Opposite VAL</strong></div>
+              </div>
+            </div>
+            <div class="panel"><svg id="vidStrat1Svg" viewBox="0 0 1040 480" style="width:100%;height:auto"></svg></div>
+          </div>
+          <div class="grid-4 fragment">
+            <div class="step-card"><small>01 · CONTEXT</small><p>Open outside prior day's Value Area.</p></div>
+            <div class="step-card"><small>02 · TRIGGER</small><p>2 consecutive 15m/30m closes back inside.</p></div>
+            <div class="step-card"><small>03 · STOP LOSS</small><p>Place stop beyond failed LVN wick.</p></div>
+            <div class="step-card"><small>04 · EXIT</small><p>Scale 50% at POC; trail to VAL.</p></div>
+          </div>
+        </div>
+        <div class="s-foot"><span>Best on balanced range days · Skip CPI / FOMC</span><span>Playbook 01</span></div>
+        <aside class="notes">
+          Walk through the exact 80% Rule setup on the chart: open above VAH fails, two closes back inside Value Area trigger the short entry, stop goes above the high, and we target POC then VAL.
+        </aside>
+      </section>
+
+      <!-- SLIDE 10: PLAYBOOK 2 -->
+      <section data-slide="10">
+        <div class="s-head">
+          <div class="s-meta"><span>04 / Trading Playbook 02</span><span class="folio">10 / 12</span></div>
+          <h2 class="s-title">Strategy 2: LVN Breakout &amp; Retest</h2>
+          <p class="s-sub">Combine Volume Profile structure with classic Break &amp; Retest discipline through thin liquidity.</p>
+        </div>
+        <div class="s-body" style="gap:24px">
+          <div class="grid-60-40">
+            <div class="panel"><svg id="vidStrat2Svg" viewBox="0 0 1040 480" style="width:100%;height:auto"></svg></div>
+            <div class="ticket pine">
+              <div><span class="tag tag-terra">Target R:R</span><div class="big">1:2.5+</div><p style="font-size:20px;margin:0;color:var(--pine-txt)">Asymmetric setups fueled by thin-liquidity air pocket acceleration.</p></div>
+              <div>
+                <div class="ticket-row"><small>Entry Zone</small><strong>Pullback retest of broken LVN</strong></div>
+                <div class="ticket-row"><small>Invalidation</small><strong>Close back inside prior HVN</strong></div>
+                <div class="ticket-row"><small>Target</small><strong>Next major HVN / Naked POC</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="grid-4 fragment">
+            <div class="step-card bull"><small>01 · LOCATE</small><p>Spot deep LVN shelf between two HVNs.</p></div>
+            <div class="step-card bull"><small>02 · DISPLACE</small><p>Demand strong close &amp; volume expansion.</p></div>
+            <div class="step-card bull"><small>03 · RETEST</small><p>Enter controlled pullback + rejection.</p></div>
+            <div class="step-card bull"><small>04 · TARGET</small><p>Scale into next HVN before chop resumes.</p></div>
+          </div>
+        </div>
+        <div class="s-foot"><span>Works on ES, NQ, NIFTY, Gold &amp; Crypto</span><span>Playbook 02</span></div>
+        <aside class="notes">
+          Explain why LVN Break & Retest gives huge Risk-to-Reward: stops are tiny (right behind the LVN edge) while price accelerates rapidly through empty liquidity to the next HVN.
+        </aside>
+      </section>
+
+      <!-- SLIDE 11: CONFLUENCE & MISTAKES -->
+      <section data-slide="11">
+        <div class="s-head">
+          <div class="s-meta"><span>05 / Discipline &amp; Risk</span><span class="folio">11 / 12</span></div>
+          <h2 class="s-title">Edge Stackers vs. Capital Killers</h2>
+          <p class="s-sub">Volume Profile shows location, not certainty — stack confluence and avoid rookie traps.</p>
+        </div>
+        <div class="s-body">
+          <div class="grid-2">
+            <div>
+              <span class="tag tag-bull" style="margin-bottom:14px">Do Stack Confluence</span>
+              <div class="mistake-row fragment"><span class="ck">✓</span><div><h4>Session VWAP Alignment</h4><p>VWAP + POC/VAH overlap doubles institutional defense.</p></div></div>
+              <div class="mistake-row fragment"><span class="ck">✓</span><div><h4>HTF Swing Structure</h4><p>LVN retest sitting on a daily level = A+ setup.</p></div></div>
+              <div class="mistake-row fragment"><span class="ck">✓</span><div><h4>Liquid Session Opens</h4><p>Trade London / NY overlaps; skip thin off-hours.</p></div></div>
+            </div>
+            <div style="border-left:1.5px solid var(--rule);padding-left:36px">
+              <span class="tag tag-bear" style="margin-bottom:14px">Avoid These Traps</span>
+              <div class="mistake-row fragment"><span class="x">✕</span><div><h4>Chasing Mid-POC Chop</h4><p>Entering inside peak volume guarantees two-way stops.</p></div></div>
+              <div class="mistake-row fragment"><span class="x">✕</span><div><h4>Fighting Trend Days</h4><p>Fading VAH repeatedly in parabolic trends gets crushed.</p></div></div>
+              <div class="mistake-row fragment"><span class="x">✕</span><div><h4>Trading Through News</h4><p>CPI, NFP, and FOMC slice straight through technical levels.</p></div></div>
+            </div>
+          </div>
+          <div class="risk-strip fragment">
+            <div><strong>0.5% – 1%</strong><span>Max Risk Per Trade</span></div>
+            <div><strong>2R – 3R</strong><span>Daily Loss Stop</span></div>
+            <div><strong>±15 MIN</strong><span>News Pause Window</span></div>
+            <div><strong>LOG SHAPES</strong><span>Journal D / P / b / B</span></div>
+          </div>
+        </div>
+        <div class="s-foot"><span>Risk management protects your edge</span><span>Discipline</span></div>
+        <aside class="notes">
+          Rapid-fire checklist of what to stack (VWAP, HTF levels, liquid sessions) vs. what destroys traders (chasing POC chop, fighting trends, news spikes).
+        </aside>
+      </section>
+
+      <!-- SLIDE 12: OUTRO / CTA (DEEP PINE) -->
+      <section class="pine-slide" data-slide="12">
+        <div class="s-head">
+          <div class="s-meta"><span>06 / Execution Checklist &amp; Summary</span><span class="folio">12 / 12</span></div>
+          <h2 class="s-title">Your 3-Pillar Pre-Trade Rulebook</h2>
+          <p class="s-sub">Score every setup out of 10 before clicking buy or sell — only execute 8/10 A+ setups at full size.</p>
+        </div>
+        <div class="s-body" style="gap:34px">
+          <div class="grid-3">
+            <div style="background:var(--pine-2);border:1px solid var(--rule-dk);border-top:5px solid var(--terra);padding:34px" class="fragment">
+              <span class="tag tag-terra">01 · Context</span>
+              <h3 style="font-family:var(--serif);font-size:32px;color:#fff;margin:16px 0 12px">Read the Regime</h3>
+              <p style="font-size:20px;color:var(--pine-txt);line-height:1.48">Identify HTF bias, session shape (D / P / b / B), and confirm no major news in the next 15 minutes.</p>
+            </div>
+            <div style="background:var(--pine-2);border:1px solid var(--rule-dk);border-top:5px solid var(--gold);padding:34px" class="fragment">
+              <span class="tag" style="background:var(--gold);color:#fff">02 · Location</span>
+              <h3 style="font-family:var(--serif);font-size:32px;color:#fff;margin:16px 0 12px">Wait for Your Edge</h3>
+              <p style="font-size:20px;color:var(--pine-txt);line-height:1.48">Only act at VAH, VAL, LVN edges, or fresh Naked POCs — never in the dead center of POC chop.</p>
+            </div>
+            <div style="background:var(--pine-2);border:1px solid var(--rule-dk);border-top:5px solid var(--bull);padding:34px" class="fragment">
+              <span class="tag tag-bull">03 · Risk &amp; Target</span>
+              <h3 style="font-family:var(--serif);font-size:32px;color:#fff;margin:16px 0 12px">Demand 1:2.5+ R:R</h3>
+              <p style="font-size:20px;color:var(--pine-txt);line-height:1.48">Anchor stops cleanly behind the LVN/swing and take profits into the next High Volume Node.</p>
+            </div>
+          </div>
+          <div style="background:var(--pine-2);border:1px solid var(--rule-dk);border-left:6px solid var(--terra);padding:28px 36px;display:flex;justify-content:space-between;align-items:center;gap:24px" class="fragment">
+            <div>
+              <h3 style="font-family:var(--serif);font-style:italic;font-size:34px;color:#fff;margin:0 0 6px">“Trade where institutions build value — not where candles feel exciting.”</h3>
+              <p style="font-family:var(--mono);font-size:15px;color:var(--pine-mute);margin:0">FREE INTERACTIVE GUIDE, PDF &amp; 10-POINT CHECKLIST LINKED IN THE DESCRIPTION BELOW</p>
+            </div>
+            <span class="tag tag-terra" style="font-size:16px;padding:12px 22px;flex-shrink:0">LIKE · SUBSCRIBE</span>
+          </div>
+        </div>
+        <div class="s-foot"><span>Educational Material Only · Not Financial Advice</span><span>mayankstofin-web.github.io/volume-profile-deck</span></div>
+        <aside class="notes">
+          OUTRO CTA: Summarize the 3 pillars (Context, Location, Risk), remind viewers to grab the free interactive checklist, PDF, and PowerPoint link in the YouTube description, and ask them to subscribe!
+        </aside>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="./vendor/reveal/reveal.js"></script>
+  <script src="./vendor/reveal/plugin/notes.js"></script>
+  <script src="./vendor/reveal/plugin/zoom.js"></script>
+  <script src="./vendor/gsap.min.js"></script>
+  <script src="./deck.js"></script>
+</body>
+</html>
