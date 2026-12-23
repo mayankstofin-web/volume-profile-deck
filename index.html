@@ -3,386 +3,579 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Volume Profile in Trading — Research Brief</title>
+  <title>Volume Profile in Trading — Interactive Research Brief</title>
+  <meta name="description" content="An interactive Pine & Paper guide to Volume Profile in trading: auction market theory, HVN/LVN physics, P/b/D/B shapes, playbooks, live risk calculator, and 10-point checklist." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cascadia+Code:wght@500;600&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --pine: #0f352b;
-      --pine-2: #174639;
-      --paper: #f7f4ee;
-      --sand: #ede8de;
-      --terra: #c95628;
-      --ink: #1a2120;
-      --mute: #6b746f;
-      --rule: #d6cfc2;
-      --rule-dk: #285649;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      height: 100%;
-      background: #0b261f;
-      color: #f4f1ea;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      overflow: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Top masthead */
-    header {
-      height: 54px;
-      padding: 0 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--pine);
-      border-bottom: 1px solid var(--rule-dk);
-      gap: 12px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-    .brand-mark {
-      width: 26px;
-      height: 26px;
-      background: var(--terra);
-      color: #fff;
-      font-family: 'Cascadia Code', monospace;
-      font-size: 11px;
-      font-weight: 600;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-    .brand-title {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 17px;
-      font-weight: 700;
-      color: #fff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .brand-sub {
-      font-family: 'Cascadia Code', monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.06em;
-      color: #9ec0b3;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-    .actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-    .btn {
-      appearance: none;
-      border: 1px solid var(--rule-dk);
-      background: var(--pine-2);
-      color: #eef3f0;
-      font-family: 'Cascadia Code', monospace;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      padding: 7px 11px;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
-      white-space: nowrap;
-    }
-    .btn:hover { background: #1f5c4b; border-color: #468371; }
-    .btn-primary {
-      background: var(--terra);
-      border-color: var(--terra);
-      color: #fff;
-    }
-    .btn-primary:hover { background: #b44a20; border-color: #b44a20; }
-
-    /* Stage */
-    main {
-      height: calc(100vh - 54px - 54px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px 24px;
-      position: relative;
-      background: radial-gradient(circle at 50% 45%, #123c31 0%, #0a221c 100%);
-    }
-    .frame {
-      position: relative;
-      width: min(100%, calc((100vh - 54px - 54px - 36px) * 16 / 9));
-      aspect-ratio: 16 / 9;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08);
-      background: var(--paper);
-      overflow: hidden;
-    }
-    .frame img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: contain;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
-
-    /* Side arrow zones */
-    .edge-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 42px;
-      height: 64px;
-      border: 1px solid rgba(255,255,255,0.16);
-      background: rgba(15, 53, 43, 0.72);
-      color: #fff;
-      font-size: 20px;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: background 0.15s, opacity 0.15s;
-      backdrop-filter: blur(6px);
-    }
-    .edge-nav:hover { background: var(--terra); border-color: var(--terra); }
-    .edge-nav:disabled { opacity: 0.28; cursor: default; background: rgba(15, 53, 43, 0.5); }
-    .edge-prev { left: 14px; }
-    .edge-next { right: 14px; }
-
-    /* Footer controls */
-    footer {
-      height: 54px;
-      padding: 0 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--pine);
-      border-top: 1px solid var(--rule-dk);
-      gap: 12px;
-    }
-    .nav-group { display: flex; align-items: center; gap: 8px; }
-    .counter {
-      font-family: 'Cascadia Code', monospace;
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      color: #fff;
-      min-width: 72px;
-      text-align: center;
-    }
-    .slide-label {
-      font-family: 'Cascadia Code', monospace;
-      font-size: 11px;
-      letter-spacing: 0.05em;
-      color: #9ec0b3;
-      text-transform: uppercase;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .progress-bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      background: var(--terra);
-      transition: width 0.2s ease;
-      z-index: 20;
-    }
-
-    /* Overview Grid Modal */
-    .grid-overlay {
-      position: fixed;
-      inset: 54px 0 54px 0;
-      background: rgba(10, 34, 28, 0.96);
-      padding: 24px;
-      overflow-y: auto;
-      display: none;
-      z-index: 30;
-    }
-    .grid-overlay.open { display: block; }
-    .grid {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 16px;
-    }
-    .thumb {
-      border: 2px solid transparent;
-      background: var(--pine);
-      cursor: pointer;
-      transition: border-color 0.15s, transform 0.15s;
-      overflow: hidden;
-      text-align: left;
-      padding: 0;
-    }
-    .thumb:hover { transform: translateY(-2px); border-color: #63a490; }
-    .thumb.active { border-color: var(--terra); }
-    .thumb img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
-    .thumb span {
-      display: block;
-      padding: 6px 8px;
-      font-family: 'Cascadia Code', monospace;
-      font-size: 10.5px;
-      color: #d6e6df;
-    }
-
-    @media (max-width: 720px) {
-      .brand-sub, .slide-label, .hide-sm { display: none; }
-      header, footer { padding: 0 12px; }
-      main { padding: 10px; }
-      .edge-nav { display: none; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="progress-bar" id="progressBar"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="chart-tooltip" id="tooltip"></div>
 
-  <header>
-    <div class="brand">
-      <div class="brand-mark">VP</div>
-      <div class="brand-title">Volume Profile in Trading</div>
-      <div class="brand-sub">· Research Brief</div>
-    </div>
-    <div class="actions">
-      <button class="btn hide-sm" id="btnGrid" title="Overview Grid (G)">Grid</button>
-      <button class="btn hide-sm" id="btnFs" title="Fullscreen (F)">Fullscreen</button>
-      <a class="btn" href="./Volume-Profile-in-Trading.pptx" download>↓ PPTX</a>
-      <a class="btn btn-primary" href="./Volume-Profile-in-Trading.pdf" download>↓ PDF</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">VP</span>
+        <span class="brand-text">Volume Profile</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#foundations">Foundations</a></li>
+        <li><a href="#anatomy">Anatomy</a></li>
+        <li><a href="#cycle">Cycle</a></li>
+        <li><a href="#shapes">Shapes</a></li>
+        <li><a href="#playbooks">Playbooks</a></li>
+        <li><a href="#checklist">Checklist</a></li>
+      </ul>
+      <div class="head-actions">
+        <a class="btn hide-xs" href="./Volume-Profile-in-Trading.pptx" download>↓ PPTX</a>
+        <a class="btn btn-terra" href="./Volume-Profile-in-Trading.pdf" download>↓ PDF</a>
+      </div>
     </div>
   </header>
 
-  <main id="stage">
-    <button class="edge-nav edge-prev" id="edgePrev" aria-label="Previous slide">‹</button>
-    <div class="frame">
-      <img id="slideImg" src="./slides/slide_01.png" alt="Slide 1 of 12" />
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Research Brief &nbsp;·&nbsp; Interactive Trading Edition</div>
+      <div class="hero-rule"></div>
+      <h1>Volume Profile <em>in Trading</em></h1>
+      <p class="hero-lead">A live, auction-based framework for reading where institutional capital transacts, builds fair value, and drives directional discovery.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-terra" href="#anatomy">Explore Interactive Charts →</a>
+        <a class="btn" href="#checklist">Open 10-Point Checklist</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>Live Charts</strong><span>Interactive SVG &amp; Hover</span></div>
+        <div class="hero-stat"><strong>4 Distributions</strong><span>D · P · b · B Shapes</span></div>
+        <div class="hero-stat"><strong>2 Playbooks</strong><span>80% Rule &amp; LVN Retest</span></div>
+      </div>
     </div>
-    <button class="edge-nav edge-next" id="edgeNext" aria-label="Next slide">›</button>
-  </main>
-
-  <div class="grid-overlay" id="gridOverlay">
-    <div class="grid" id="grid"></div>
-  </div>
-
-  <footer>
-    <div class="nav-group">
-      <button class="btn" id="btnPrev">← Prev</button>
-      <div class="counter" id="counter">01 / 12</div>
-      <button class="btn" id="btnNext">Next →</button>
+    <div class="hero-right">
+      <div class="fig-cap">
+        <span>Fig. 01 — Price-Volume Distribution</span>
+        <span>Hover any bar</span>
+      </div>
+      <div class="hero-art-wrap">
+        <svg id="heroVP" viewBox="0 0 440 430" aria-label="Interactive Volume Profile Diagram"></svg>
+      </div>
+      <div class="hero-readout" id="heroReadout">
+        <span>Hover a histogram bar to inspect its price role.</span>
+        <span><strong>70%</strong> Value Area</span>
+      </div>
     </div>
-    <div class="slide-label" id="slideLabel">01 · Cover — Volume Profile in Trading</div>
-    <div class="nav-group">
-      <button class="btn" id="btnCopy">Copy Slide Link</button>
+  </section>
+
+  <!-- 01 FOUNDATIONS -->
+  <section class="section" id="foundations">
+    <div class="container reveal">
+      <div class="sec-meta">
+        <span>01 / Foundations &nbsp;·&nbsp; Volume Profile Research Brief</span>
+        <span class="folio">01</span>
+      </div>
+      <h2 class="sec-title">Time vs. Price: A Different Axis of Truth</h2>
+      <p class="sec-sub">Standard volume bars reveal when activity spiked. Volume Profile reveals exactly where real buyers and sellers agreed to transact.</p>
+      <div class="accent-rule"></div>
+
+      <div class="grid-foundations">
+        <div class="pull-card">
+          <div>
+            <span class="tag tag-terra">Key Statistic</span>
+            <div class="big-num">70%</div>
+            <p style="font-size:15px;color:var(--ink)">of a session's total volume clusters inside one standard deviation — the <strong>Value Area</strong>.</p>
+          </div>
+          <div>
+            <p class="pull-quote">“Price is merely an advertising mechanism. Volume confirms whether the market accepted or rejected that price.”</p>
+            <div class="pull-cite">— Auction Market Theory Principle</div>
+          </div>
+        </div>
+
+        <div class="ft-table-wrap">
+          <table class="ft-table">
+            <thead>
+              <tr><th>Dimension</th><th>Time-Based Volume</th><th>Volume Profile</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="dim">Primary Axis</td><td class="muted">Horizontal (Time / Candles)</td><td class="good">Vertical (Exact Price Levels)</td></tr>
+              <tr><td class="dim">Core Question</td><td class="muted">When did volume spike?</td><td class="good">Where did institutions transact?</td></tr>
+              <tr><td class="dim">Fair Value Anchor</td><td class="muted">Not visible on chart</td><td class="good">POC + 70% Value Area (VAH / VAL)</td></tr>
+              <tr><td class="dim">Rejection Zones</td><td class="muted">Requires guesswork via wicks</td><td class="good">Objective Low Volume Nodes (LVN)</td></tr>
+              <tr><td class="dim">Stop Placement</td><td class="muted">Arbitrary % or candle low</td><td class="good">Behind LVN edge / failed auction</td></tr>
+              <tr><td class="dim">Target Selection</td><td class="muted">Subjective trendlines &amp; fibs</td><td class="good">Next HVN cluster or naked POC</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 ANATOMY -->
+  <section class="section section-sand" id="anatomy">
+    <div class="container reveal">
+      <div class="sec-meta">
+        <span>01 / Anatomy &nbsp;·&nbsp; Interactive Chart Explorer</span>
+        <span class="folio">02</span>
+      </div>
+      <h2 class="sec-title">Five Objective Landmarks on Every Chart</h2>
+      <p class="sec-sub">Filter individual landmarks or adjust the live row resolution slider to see how institutional volume structure shifts in real time.</p>
+      <div class="accent-rule"></div>
+
+      <div class="toolbar">
+        <div class="pill-group" id="anatomyFilters">
+          <button class="pill-btn active" data-filter="all">All</button>
+          <button class="pill-btn" data-filter="poc">POC</button>
+          <button class="pill-btn" data-filter="va">Value Area (70%)</button>
+          <button class="pill-btn" data-filter="hvn">HVN</button>
+          <button class="pill-btn" data-filter="lvn">LVN</button>
+        </div>
+        <div class="slider-wrap">
+          <span>Rows: <strong id="rowVal">24</strong></span>
+          <input type="range" id="rowSlider" min="12" max="36" step="2" value="24" />
+        </div>
+      </div>
+
+      <div class="grid-anatomy">
+        <div class="chart-panel">
+          <svg id="anatomySvg" viewBox="0 0 720 420" aria-label="Interactive Volume Profile Anatomy Chart"></svg>
+          <div class="chart-caption">
+            <span id="anatomySummary">POC: 110.6 · VAH: 113.5 · VAL: 106.5</span>
+            <span>Hover histogram bars for volume share</span>
+          </div>
+        </div>
+
+        <div class="glossary-list">
+          <div class="glossary-item" data-focus="poc">
+            <span class="glossary-num" style="color:var(--terra)">01</span>
+            <div>
+              <h3>Point of Control (POC)</h3>
+              <p>Single price tick carrying peak traded volume. Acts as the market's equilibrium magnet and session anchor.</p>
+            </div>
+          </div>
+          <div class="glossary-item" data-focus="va">
+            <span class="glossary-num" style="color:var(--bull)">02</span>
+            <div>
+              <h3>Value Area (VAH &amp; VAL)</h3>
+              <p>Upper and lower boundary enclosing ~70% of total traded volume where fair-value consensus lives.</p>
+            </div>
+          </div>
+          <div class="glossary-item" data-focus="hvn">
+            <span class="glossary-num" style="color:var(--pine)">03</span>
+            <div>
+              <h3>High Volume Node (HVN)</h3>
+              <p>Thick clusters of two-sided trade. Price decelerates, chops, and rotates inside these acceptance zones.</p>
+            </div>
+          </div>
+          <div class="glossary-item" data-focus="lvn">
+            <span class="glossary-num" style="color:var(--bear)">04</span>
+            <div>
+              <h3>Low Volume Node (LVN)</h3>
+              <p>Thin valleys of absent interest. Price snaps sharply off LVNs or slices through them like an air pocket.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 HVN vs LVN -->
+  <section class="section" id="nodes">
+    <div class="container reveal">
+      <div class="sec-meta">
+        <span>01 / Liquidity Physics &nbsp;·&nbsp; Acceptance &amp; Rejection</span>
+        <span class="folio">03</span>
+      </div>
+      <h2 class="sec-title">Acceptance vs. Rejection: HVN &amp; LVN</h2>
+      <p class="sec-sub">Market speed changes dramatically depending on whether orders are densely stacked (HVN) or completely absent (LVN).</p>
+      <div class="accent-rule"></div>
+
+      <div class="band">
+        <div class="band-text sage">
+          <div><span class="tag tag-bull">High Volume Node · Acceptance</span></div>
+          <h3>Where Markets Rest &amp; Rotate</h3>
+          <p>Heavy two-way participation signals price agreement. Breakouts struggle, volatility compresses, and mean-reversion dominates around the peak volume node.</p>
+          <div class="band-use" style="color:var(--bull)">USE FOR → Take-profit magnets &amp; range fades</div>
+        </div>
+        <div class="chart-panel">
+          <svg id="hvnSvg" viewBox="0 0 560 220" aria-label="HVN rotation chart"></svg>
+        </div>
+      </div>
+
+      <div class="band rev">
+        <div class="chart-panel">
+          <svg id="lvnSvg" viewBox="0 0 560 220" aria-label="LVN rejection chart"></svg>
+        </div>
+        <div class="band-text clay">
+          <div><span class="tag tag-bear">Low Volume Node · Rejection</span></div>
+          <h3>Where Markets Accelerate Fast</h3>
+          <p>Thin liquidity creates an air pocket. Once buyers or sellers commit past an LVN, price travels rapidly to the next High Volume Node shelf.</p>
+          <div class="band-use" style="color:var(--bear)">USE FOR → Breakout retests &amp; stop-loss edges</div>
+        </div>
+      </div>
+
+      <div class="core-strip">
+        CORE PRINCIPLE: Enter at thin liquidity (LVN) where invalidation is tight &nbsp;·&nbsp; Take profits into thick liquidity (HVN) where price stalls.
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 AUCTION CYCLE (DEEP PINE BAND) -->
+  <section class="section section-pine" id="cycle">
+    <div class="container reveal">
+      <div class="sec-meta">
+        <span>02 / Auction Market Theory &nbsp;·&nbsp; Interactive Stage Explorer</span>
+        <span class="folio">04</span>
+      </div>
+      <h2 class="sec-title">The Five-Stage Auction Market Cycle</h2>
+      <p class="sec-sub">Click any stage below to inspect market behavior, optimal execution, profile shape, and common traps.</p>
+
+      <div class="chevron-row">
+        <button class="chev-btn" data-stage="0" style="background:#1f4d40">
+          <small>STAGE 01</small><strong>Initial Balance</strong><span>Range builds fair value; D-shape emerges.</span>
+        </button>
+        <button class="chev-btn" data-stage="1" style="background:#2e6b5a">
+          <small>STAGE 02</small><strong>LVN Breakout</strong><span>Aggressive orders push out past value edge.</span>
+        </button>
+        <button class="chev-btn active" data-stage="2" style="background:#c95628">
+          <small>STAGE 03</small><strong>Price Discovery</strong><span>Rapid vertical move through thin liquidity.</span>
+        </button>
+        <button class="chev-btn" data-stage="3" style="background:#c98a1f">
+          <small>STAGE 04</small><strong>New Value / POC</strong><span>Fresh acceptance node establishes equilibrium.</span>
+        </button>
+        <button class="chev-btn" data-stage="4" style="background:#8e3a32">
+          <small>STAGE 05</small><strong>Re-balance / Fade</strong><span>Failed extension snaps back to prior POC.</span>
+        </button>
+      </div>
+
+      <div class="cycle-detail">
+        <div>
+          <span class="tag tag-terra" id="cycleTag">STAGE 03 · DISCOVERY</span>
+          <h3 id="cycleTitle">Directional Price Discovery</h3>
+          <p id="cycleDesc">Price moves vertically across low-volume air pockets hunting for fresh counter-party liquidity.</p>
+        </div>
+        <div class="cycle-meta">
+          <div><small>Optimal Action</small><strong id="cycleAction">Hold trend winners</strong></div>
+          <div><small>Typical Profile Shape</small><strong id="cycleShape">Thin Trend Stem</strong></div>
+          <div><small>Avoid This Trap</small><strong id="cycleTrap">Fading runaway momentum</strong></div>
+        </div>
+      </div>
+
+      <div class="rules-3">
+        <div class="rule-col">
+          <h4>The 80% Rule</h4>
+          <p>When price opens outside prior Value Area and prints two consecutive 30-min closes back inside, it travels to the opposite edge roughly 80% of the time.</p>
+        </div>
+        <div class="rule-col">
+          <h4>Unfinished Auctions</h4>
+          <p>Flat, blunt highs or lows carrying heavy volume (no tapering rejection tail) signal unfinished business — magnets revisited by future sessions.</p>
+        </div>
+        <div class="rule-col">
+          <h4>Value Migration</h4>
+          <p>True trend days shift the Developing POC steadily alongside price. Breakouts with a stationary POC are vulnerable liquidity sweeps.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 PROFILE SHAPES -->
+  <section class="section" id="shapes">
+    <div class="container reveal">
+      <div class="sec-meta">
+        <span>02 / Distributions &nbsp;·&nbsp; Market Silhouettes</span>
+        <span class="folio">05</span>
+      </div>
+      <h2 class="sec-title">The Four Classic Profile Shapes</h2>
+      <p class="sec-sub">The silhouette of volume across price tells you instantly whether the market is balanced, covering shorts, liquidating, or transitioning.</p>
+      <div class="accent-rule"></div>
+
+      <div class="quad-grid">
+        <div class="quad-card">
+          <svg id="shapeD" viewBox="0 0 180 152" aria-label="D-shape profile"></svg>
+          <div>
+            <span class="tag tag-soft-steel">Neutral · Range</span>
+            <h3>D-Shape (Balanced)</h3>
+            <p>Symmetrical bell curve showing equilibrium between buyers and sellers. Fade Value Area extremes toward POC until displacement breaks balance.</p>
+            <div class="quad-cue">BIAS → Mean reversion inside range</div>
+          </div>
+        </div>
+        <div class="quad-card">
+          <svg id="shapeP" viewBox="0 0 180 152" aria-label="P-shape profile"></svg>
+          <div>
+            <span class="tag tag-soft-bull">Bullish · Short Cover</span>
+            <h3>P-Shape (Short-Cover)</h3>
+            <p>Thin lower stem with a dense upper value node. Weak shorts covered sharply and price accepted higher levels above the stem.</p>
+            <div class="quad-cue">BIAS → Favor longs above stem top</div>
+          </div>
+        </div>
+        <div class="quad-card">
+          <svg id="shapeBLower" viewBox="0 0 180 152" aria-label="b-shape profile"></svg>
+          <div>
+            <span class="tag tag-soft-bear">Bearish · Liquidation</span>
+            <h3>b-Shape (Liquidation)</h3>
+            <p>Dense lower cluster after rapid selling. Longs liquidated into lower value, trapping late buyers above.</p>
+            <div class="quad-cue">BIAS → Short weak retests of upper stem</div>
+          </div>
+        </div>
+        <div class="quad-card">
+          <svg id="shapeBDouble" viewBox="0 0 180 152" aria-label="B-shape profile"></svg>
+          <div>
+            <span class="tag tag-soft-gold">Transition · Split</span>
+            <h3>B-Shape (Double Dist.)</h3>
+            <p>Two separate value clusters joined by a thin LVN waist. Classic trend pause or news shift between regimes.</p>
+            <div class="quad-cue">BIAS → Trade breakout from either node</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 TOOLKIT -->
+  <section class="section section-sand" id="toolkit">
+    <div class="container reveal">
+      <div class="sec-meta">
+        <span>03 / Toolkit &nbsp;·&nbsp; FRVP · SVP · VRVP</span>
+        <span class="folio">06</span>
+      </div>
+      <h2 class="sec-title">Matching the Profile Tool to Your Horizon</h2>
+      <p class="sec-sub">Fixed Range, Session, and Visible Range profiles answer completely different questions — filter by timeframe below.</p>
+      <div class="accent-rule"></div>
+
+      <div class="toolbar">
+        <div class="pill-group" id="toolkitFilter">
+          <button class="pill-btn active" data-horizon="all">All Tools</button>
+          <button class="pill-btn" data-horizon="swing">Swing &amp; Entry</button>
+          <button class="pill-btn" data-horizon="intraday">Intraday</button>
+          <button class="pill-btn" data-horizon="macro">HTF Context</button>
+        </div>
+      </div>
+
+      <div class="ft-table-wrap">
+        <table class="ft-table">
+          <thead>
+            <tr><th>Profile Tool</th><th>Anchor Window</th><th>Primary Purpose</th><th>Key Signal</th><th>Horizon</th></tr>
+          </thead>
+          <tbody id="toolkitBody">
+            <tr data-horizon="swing">
+              <td class="dim" style="font-family:var(--serif);font-size:16px;color:var(--pine)">Fixed Range (FRVP)</td>
+              <td>Manually anchored between any swing high/low or base</td>
+              <td>Isolate impulse legs &amp; exact pullback shelves</td>
+              <td>Hidden swing POC &amp; crisp LVN retest zone</td>
+              <td><span class="tag tag-soft-gold">Swing &amp; Entry</span></td>
+            </tr>
+            <tr data-horizon="intraday">
+              <td class="dim" style="font-family:var(--serif);font-size:16px;color:var(--pine)">Session Profile (SVP)</td>
+              <td>Automatic daily open-to-close (RTH or ETH split)</td>
+              <td>Day-to-day bias, rotations &amp; opening plays</td>
+              <td>Prior VAH/VAL, POC &amp; 80% rule triggers</td>
+              <td><span class="tag tag-soft-bull">Intraday</span></td>
+            </tr>
+            <tr data-horizon="macro">
+              <td class="dim" style="font-family:var(--serif);font-size:16px;color:var(--pine)">Visible Range (VRVP)</td>
+              <td>Dynamic across every candle visible on screen</td>
+              <td>Macro roadmap of multi-week supply &amp; demand</td>
+              <td>Major composite HVNs &amp; institutional bases</td>
+              <td><span class="tag tag-soft-steel">HTF Context</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="workflow-3">
+        <div class="workflow-item">
+          <h4>01 &nbsp;Top-Down Stack</h4>
+          <p>Start on VRVP for multi-week zones → switch to SVP for daily bias → drop FRVP for exact entry.</p>
+        </div>
+        <div class="workflow-item">
+          <h4>02 &nbsp;Isolate RTH</h4>
+          <p>For equity indices (ES, NQ, NIFTY), turn on Regular Trading Hours for cleanest institutional POCs.</p>
+        </div>
+        <div class="workflow-item">
+          <h4>03 &nbsp;Lock Anchors</h4>
+          <p>Avoid zooming wildly with VRVP during execution — fixed anchors keep your journal repeatable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 NAKED & DEVELOPING POC -->
+  <section class="section" id="npoc">
+    <div class="container reveal">
+      <div class="sec-meta">
+        <span>03 / Advanced Levels &nbsp;·&nbsp; Session Progression</span>
+        <span class="folio">07</span>
+      </div>
+      <h2 class="sec-title">Naked POCs &amp; Developing POC Migration</h2>
+      <p class="sec-sub">Step through Sessions 1–3 to watch an untested POC act as a magnet while Developing POC confirms genuine trend acceptance.</p>
+      <div class="accent-rule"></div>
+
+      <div class="toolbar">
+        <div class="pill-group" id="npocSteps">
+          <button class="pill-btn" data-step="1">Session 1 · Balance</button>
+          <button class="pill-btn" data-step="2">Session 2 · Expansion</button>
+          <button class="pill-btn active" data-step="3">Session 3 · Magnet Fill</button>
+        </div>
+      </div>
+
+      <div class="chart-panel">
+        <svg id="npocSvg" viewBox="0 0 980 290" aria-label="Interactive Naked POC chart"></svg>
+        <div class="chart-caption">
+          <span>Orange dashed: S1 nPOC (102.0) &nbsp;·&nbsp; Steel dashed: S2 nPOC (117.0) &nbsp;·&nbsp; Gold staircase: Live dPOC</span>
+          <span>First-touch reaction only</span>
+        </div>
+      </div>
+
+      <div class="insight-3">
+        <div class="insight-col">
+          <small style="color:var(--terra)">Magnet Level</small>
+          <h3>Naked POC (nPOC)</h3>
+          <p>A prior session POC that price never revisited after forming. Unfilled business pulls price back sharply — ideal for targets and first-touch fades.</p>
+        </div>
+        <div class="insight-col gold">
+          <small style="color:var(--gold)">Live Trend Gauge</small>
+          <h3>Developing POC (dPOC)</h3>
+          <p>Tracks the session's peak volume tick in real time. A staircase of rising dPOC levels confirms buyers genuinely accept higher prices.</p>
+        </div>
+        <div class="insight-col bull">
+          <small style="color:var(--bull)">Shelf Life</small>
+          <h3>Freshness &amp; Mitigation</h3>
+          <p>Once a candle crosses an nPOC, consider it mitigated. Nearby, fresh nPOCs (&lt;3–5 sessions old) carry far stronger reaction odds than stale ones.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 PLAYBOOKS -->
+  <section class="section section-sand" id="playbooks">
+    <div class="container reveal">
+      <div class="sec-meta">
+        <span>04 / Trading Playbooks &nbsp;·&nbsp; Switchable Setups</span>
+        <span class="folio">08</span>
+      </div>
+      <h2 class="sec-title">Two Repeatable Execution Playbooks</h2>
+      <p class="sec-sub">Switch between mean-reversion (range days) and LVN break-and-retest (expansion days) to match your execution directly to market regime.</p>
+      <div class="accent-rule"></div>
+
+      <div class="toolbar">
+        <div class="pill-group" id="playbookTabs">
+          <button class="pill-btn active" data-pb="mr">Playbook 01 · 80% Rule Mean Reversion</button>
+          <button class="pill-btn" data-pb="lvn">Playbook 02 · LVN Breakout &amp; Retest</button>
+        </div>
+      </div>
+
+      <div class="playbook-layout">
+        <div class="ticket sand" id="pbTicket"></div>
+        <div class="chart-panel">
+          <div class="fig-cap" style="margin-bottom:8px"><span id="pbFig">FIG. 04</span><span>Schematic Setup</span></div>
+          <svg id="pbSvg" viewBox="0 0 720 310" aria-label="Interactive Playbook Chart"></svg>
+        </div>
+      </div>
+
+      <div class="steps-4" id="pbSteps"></div>
+    </div>
+  </section>
+
+  <!-- 09 CONFLUENCE & LIVE RISK CALCULATOR -->
+  <section class="section" id="discipline">
+    <div class="container reveal">
+      <div class="sec-meta">
+        <span>05 / Discipline &nbsp;·&nbsp; Edge &amp; Position Sizing</span>
+        <span class="folio">09</span>
+      </div>
+      <h2 class="sec-title">Edge Stackers vs. Capital Killers</h2>
+      <p class="sec-sub">Volume Profile highlights location, never certainty. Combine it with confluence and strict position sizing on every trade.</p>
+      <div class="accent-rule"></div>
+
+      <div class="dual-col">
+        <div>
+          <span class="tag tag-bull" style="margin-bottom:14px">High-Probability Confluences</span>
+          <div class="check-row"><span class="sym good">✓</span><div><h4>Session VWAP Alignment</h4><p>When VWAP sits directly on POC or VAH/VAL, institutional defense doubles.</p></div></div>
+          <div class="check-row"><span class="sym good">✓</span><div><h4>HTF Structure Match</h4><p>An LVN retest overlapping a daily swing level is a premier A+ setup.</p></div></div>
+          <div class="check-row"><span class="sym good">✓</span><div><h4>Orderflow / Delta</h4><p>Absorption wicks + CVD divergence confirm real limit buyers or sellers.</p></div></div>
+          <div class="check-row"><span class="sym good">✓</span><div><h4>Liquid Session Windows</h4><p>Focus execution on London/NY overlaps; avoid thin off-hours noise.</p></div></div>
+          <div class="check-row"><span class="sym good">✓</span><div><h4>Close Confirmation</h4><p>Wait for a reclaim candle — never blindly catch a runaway knife.</p></div></div>
+        </div>
+        <div class="col-right">
+          <span class="tag tag-bear" style="margin-bottom:14px">Common Mistakes to Avoid</span>
+          <div class="check-row"><span class="sym bad">✕</span><div><h4>Chasing Mid-POC Chop</h4><p>Entering inside peak volume exposes stops to routine two-way sweeps.</p></div></div>
+          <div class="check-row"><span class="sym bad">✕</span><div><h4>Fighting Trend Days</h4><p>Repeatedly fading VAH during parabolic expansion destroys accounts.</p></div></div>
+          <div class="check-row"><span class="sym bad">✕</span><div><h4>Stale Macro nPOCs</h4><p>Trusting months-old untouched POCs from unrelated volatility regimes.</p></div></div>
+          <div class="check-row"><span class="sym bad">✕</span><div><h4>News Release Trading</h4><p>CPI, NFP, and FOMC events slice straight through technical profiles.</p></div></div>
+          <div class="check-row"><span class="sym bad">✕</span><div><h4>Curve-Fitting Rows</h4><p>Tweaking row settings until hindsight charts magically line up.</p></div></div>
+        </div>
+      </div>
+
+      <div class="risk-calc">
+        <span class="tag tag-terra">Live Position Size Calculator</span>
+        <div class="calc-grid">
+          <div class="field"><label for="rcAccount">Account ($)</label><input id="rcAccount" type="number" value="10000" min="100" step="500" /></div>
+          <div class="field"><label for="rcRiskPct">Risk (%)</label><input id="rcRiskPct" type="number" value="1.0" min="0.1" max="5" step="0.1" /></div>
+          <div class="field"><label for="rcEntry">Entry Price</label><input id="rcEntry" type="number" value="110.50" step="0.1" /></div>
+          <div class="field"><label for="rcStop">LVN Stop</label><input id="rcStop" type="number" value="108.50" step="0.1" /></div>
+          <div class="calc-out">
+            <small>Suggested Position</small>
+            <strong id="rcQty">50.0 units</strong>
+            <span id="rcDetail">Risk: $100 · 2.5R TP: 115.50</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 LIVE PRE-TRADE RUBRIC -->
+  <section class="section section-sand" id="checklist">
+    <div class="container reveal">
+      <div class="sec-meta">
+        <span>06 / Pre-Trade Rubric &nbsp;·&nbsp; Interactive Scorecard</span>
+        <span class="folio">10</span>
+      </div>
+      <h2 class="sec-title">10-Point Execution Checklist</h2>
+      <p class="sec-sub">Check off every criterion that applies to your live setup. Your confluence score and sizing verdict update automatically.</p>
+      <div class="accent-rule"></div>
+
+      <div class="checklist-split">
+        <div class="rubric-list">
+          <div class="rubric-head"><span>Criterion</span><span class="rubric-cat">Category</span><span style="text-align:center">Pts</span></div>
+          <div id="rubricRows"></div>
+        </div>
+
+        <div class="score-panel">
+          <div>
+            <small style="font-family:var(--mono);font-size:10px;letter-spacing:0.1em;color:var(--terra);font-weight:700;text-transform:uppercase">Live Confluence Score</small>
+            <div class="score-display" id="scoreNum">0 / 10</div>
+            <div class="score-bar-track"><div class="score-bar-fill" id="scoreFill"></div></div>
+            <div class="verdict-box pass" id="verdictBox">
+              <strong id="verdictTitle">0 – 4 PTS · PASS / SIT OUT</strong>
+              <p id="verdictDesc">Conditions lack institutional edge. Protect your capital and wait for a cleaner location.</p>
+            </div>
+          </div>
+
+          <div>
+            <p class="manifesto">“Trade where institutions build value — not where candles feel exciting.”</p>
+            <div class="score-actions" style="margin-top:20px">
+              <button class="btn btn-terra" id="btnCopyScore">Copy Score</button>
+              <button class="btn" id="btnResetScore">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong style="font-family:var(--serif);font-size:17px;color:#fff">Volume Profile in Trading</strong>
+        <p style="font-size:12.5px;color:var(--pine-mute);margin-top:3px">Educational material only · Not financial or investment advice.</p>
+      </div>
+      <div class="footer-links">
+        <a href="./Volume-Profile-in-Trading.pdf" download>Download PDF</a>
+        <a href="./Volume-Profile-in-Trading.pptx" download>Download PPTX</a>
+        <a href="https://github.com/mayankstofin-web/volume-profile-deck" target="_blank" rel="noopener">GitHub Repo</a>
+        <a href="#top">Back to Top ↑</a>
+      </div>
     </div>
   </footer>
 
-  <script>
-    const titles = [
-      '01 · Cover — Volume Profile in Trading',
-      '02 · Time vs. Price: A Different Axis of Truth',
-      '03 · Five Objective Landmarks on Every Chart',
-      '04 · Acceptance vs. Rejection: HVN & LVN',
-      '05 · The Five-Stage Auction Market Cycle',
-      '06 · The Four Classic Profile Shapes',
-      '07 · Matching the Profile Tool to Your Horizon',
-      '08 · Naked POCs & Developing POC Migration',
-      '09 · Value Area Mean Reversion (80% Rule)',
-      '10 · LVN Breakout, Retest & Expansion',
-      '11 · Edge Stackers vs. Capital Killers',
-      '12 · 10-Point Execution Checklist'
-    ];
-    const total = titles.length;
-    let current = 1;
-
-    const img = document.getElementById('slideImg');
-    const counter = document.getElementById('counter');
-    const label = document.getElementById('slideLabel');
-    const bar = document.getElementById('progressBar');
-    const gridOverlay = document.getElementById('gridOverlay');
-    const grid = document.getElementById('grid');
-    const btnPrev = document.getElementById('btnPrev');
-    const btnNext = document.getElementById('btnNext');
-    const edgePrev = document.getElementById('edgePrev');
-    const edgeNext = document.getElementById('edgeNext');
-
-    function pad(n) { return String(n).padStart(2, '0'); }
-
-    function parseHash() {
-      const m = location.hash.match(/^#\/?(\d+)$/);
-      if (!m) return 1;
-      const n = parseInt(m[1], 10);
-      return Number.isFinite(n) && n >= 1 && n <= total ? n : 1;
-    }
-
-    function go(n, updateHash = true) {
-      current = Math.max(1, Math.min(total, n));
-      img.src = `./slides/slide_${pad(current)}.png`;
-      img.alt = titles[current - 1];
-      counter.textContent = `${pad(current)} / ${pad(total)}`;
-      label.textContent = titles[current - 1];
-      bar.style.width = `${(current / total) * 100}%`;
-      btnPrev.disabled = edgePrev.disabled = current === 1;
-      btnNext.disabled = edgeNext.disabled = current === total;
-      if (updateHash) history.replaceState(null, '', `#/${current}`);
-      document.querySelectorAll('.thumb').forEach((el, idx) => {
-        el.classList.toggle('active', idx + 1 === current);
-      });
-      // Preload neighbors
-      if (current < total) new Image().src = `./slides/slide_${pad(current + 1)}.png`;
-      if (current > 1) new Image().src = `./slides/slide_${pad(current - 1)}.png`;
-    }
-
-    titles.forEach((t, i) => {
-      const b = document.createElement('button');
-      b.className = 'thumb';
-      b.innerHTML = `<img loading="lazy" src="./slides/slide_${pad(i + 1)}.png" alt="${t}"><span>${t}</span>`;
-      b.onclick = () => { go(i + 1); gridOverlay.classList.remove('open'); };
-      grid.appendChild(b);
-    });
-
-    btnPrev.onclick = edgePrev.onclick = () => go(current - 1);
-    btnNext.onclick = edgeNext.onclick = () => go(current + 1);
-    document.getElementById('btnGrid').onclick = () => gridOverlay.classList.toggle('open');
-    document.getElementById('btnFs').onclick = () => {
-      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-      else document.exitFullscreen?.();
-    };
-    document.getElementById('btnCopy').onclick = async (e) => {
-      try {
-        await navigator.clipboard.writeText(location.href);
-        const orig = e.target.textContent;
-        e.target.textContent = 'Copied!';
-        setTimeout(() => e.target.textContent = orig, 1400);
-      } catch {}
-    };
-
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(current + 1); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
-      else if (e.key === 'Home') { go(1); }
-      else if (e.key === 'End') { go(total); }
-      else if (e.key.toLowerCase() === 'g') { gridOverlay.classList.toggle('open'); }
-      else if (e.key.toLowerCase() === 'f') { document.getElementById('btnFs').click(); }
-      else if (e.key === 'Escape') { gridOverlay.classList.remove('open'); }
-    });
-
-    let touchX = null;
-    document.getElementById('stage').addEventListener('touchstart', (e) => {
-      touchX = e.changedTouches[0].clientX;
-    }, { passive: true });
-    document.getElementById('stage').addEventListener('touchend', (e) => {
-      if (touchX === null) return;
-      const dx = e.changedTouches[0].clientX - touchX;
-      if (Math.abs(dx) > 45) go(current + (dx < 0 ? 1 : -1));
-      touchX = null;
-    }, { passive: true });
-
-    window.addEventListener('hashchange', () => go(parseHash(), false));
-    go(parseHash());
-  </script>
+  <script src="./app.js"></script>
 </body>
 </html>
