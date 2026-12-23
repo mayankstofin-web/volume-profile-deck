@@ -115,6 +115,7 @@ function svgEl(tag, attrs = {}, parent = null) {
 // 3. HVN vs LVN Charts (Slide 04)
 function buildNodeChart(id, isHVN) {
   const svg = document.getElementById(id);
+  if (!svg) return;
   const W = 820, H = 310, pL = 20, pR = 20, pT = 22, pB = 22;
   const cw = W - pL - pR, ch = H - pT - pB;
   const py = p => pT + ch * (1 - p / 100);
@@ -175,6 +176,7 @@ buildNodeChart('vidLvnSvg', false);
 // 5. Panoramic nPOC Chart (Slide 08)
 (function buildNPOC() {
   const svg = document.getElementById('vidNpocSvg');
+  if (!svg) return;
   const W = 1680, H = 420, pL = 34, pR = 72, pT = 38, pB = 26;
   const cw = W - pL - pR, ch = H - pT - pB;
   const py = p => pT + ch * (1 - (p - 92) / 36);
